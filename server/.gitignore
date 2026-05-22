@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment files
+.env
+.env.local
+.env.production
+server/.env
+client/.env
+
+# Build folders
+dist/
+build/
+client/build/
+server/dist/
+
+# Database files
+*.sqlite
+*.db
+mysql-8.0.46-winx64/
+*.sql
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Uploads (keep folder but not files)
+server/uploads/*.jpg
+server/uploads/*.png
+server/uploads/*.jpeg
+server/uploads/*.gif
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Coverage
+coverage/
+*.coveralls.json
+
+# Debug
+*.pid
+*.seed
+*.pid.lock
