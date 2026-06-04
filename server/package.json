@@ -1,23 +1,27 @@
 {
   "name": "shoe-bag-shop-server",
   "version": "1.0.0",
-  "description": "Backend for Shoe & Bag Shop",
+  "description": "Backend for Shoe & Bag Shop (MySQL + Supabase compatible)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "dev:mysql": "cross-env DB_TYPE=mysql nodemon server.js",
+    "dev:supabase": "cross-env DB_TYPE=supabase nodemon server.js",
     "seed": "node seedProducts.js"
   },
   "dependencies": {
-    "express": "^4.18.2",
-    "mysql2": "^3.6.0",
+    "@supabase/supabase-js": "^2.106.1",
+    "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "bcryptjs": "^2.4.3",
+    "express": "^4.18.2",
     "jsonwebtoken": "^9.0.1",
-    "multer": "^1.4.5-lts.1"
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.6.0"
   },
   "devDependencies": {
+    "cross-env": "^7.0.3",
     "nodemon": "^3.0.1"
   }
 }
