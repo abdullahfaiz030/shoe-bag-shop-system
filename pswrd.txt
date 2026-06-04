@@ -1,1 +1,15 @@
  1 | Admin | admin@shop.com | admin123 | admin | 2026-05-19 14:41:32
+
+supabase
+pswrd - Shoes@4231..
+
+
+service_role
+secret		-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqbXB5b2doeXlpeHVmcW51YmdxIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3OTQ3Njc5MSwiZXhwIjoyMDk1MDUyNzkxfQ.KO5BflL7SDp6GzH2uL6j_LB-YzsbWZBnYXMRVzv6J04
+
+anon
+public	-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqbXB5b2doeXlpeHVmcW51YmdxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0NzY3OTEsImV4cCI6MjA5NTA1Mjc5MX0.GhpQ1BLTUiUtHnwby81K8NjK9zaxxRAAsfARLx04tSY
+
+
+jjmpyoghyyixufqnubgq
+https://jjmpyoghyyixufqnubgq.supabase.co
