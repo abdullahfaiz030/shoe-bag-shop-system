@@ -1,11 +1,12 @@
-"# Dependencies" 
-"node_modules/" 
-"client/node_modules/" 
-"server/node_modules/" 
-".env" 
-"server/.env" 
-"client/build/" 
-".vscode/" 
-"*.log" 
-"mysql-8.0.46-winx64/" 
-"pswrd.txt" 
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+.env
+server/.env
+server/.env.supabase
+client/build/
+.vscode/
+*.log
+mysql-8.0.46-winx64/
+pswrd.txt

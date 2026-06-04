@@ -1,19 +1,33 @@
-const db = require('../config/db');
+const db = require('../config/index');
 const jwt = require('jsonwebtoken');
 
 exports.login = async (req, res) => {
     const { email, password } = req.body;
     
     try {
-        const [users] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+        let user;
         
-        if (users.length === 0) {
-            return res.status(401).json({ error: 'Invalid credentials' });
+        if (process.env.DB_TYPE === 'supabase') {
+            const { supabase } = require('../config/supabase');
+            const { data, error } = await supabase
+                .from('users')
+                .select('*')
+                .eq('email', email)
+                .single();
+            
+            if (error || !data) {
+                return res.status(401).json({ error: 'Invalid credentials' });
+            }
+            user = data;
+        } else {
+            // MySQL version
+            const [users] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
+            if (users.length === 0) {
+                return res.status(401).json({ error: 'Invalid credentials' });
+            }
+            user = users[0];
         }
         
-        const user = users[0];
-        
-        // Simple password check (in production use bcrypt)
         if (password !== user.password) {
             return res.status(401).json({ error: 'Invalid credentials' });
         }
@@ -34,6 +48,7 @@ exports.login = async (req, res) => {
             }
         });
     } catch (error) {
+        console.error('Login error:', error);
         res.status(500).json({ error: error.message });
     }
 };

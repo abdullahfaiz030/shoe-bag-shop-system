@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Search, Trash2, Printer, CreditCard, Wallet, Smartphone, Camera } from 'lucide-react';
 import PhoneBarcodeScanner from '../components/PhoneBarcodeScanner';
@@ -122,6 +122,7 @@ export default function POS() {
             customer_id: null,
             items: cart.map((item) => ({
                 product_id: item.id,
+                name: item.name,
                 quantity: item.quantity,
                 price: item.price,
                 subtotal: item.subtotal
@@ -356,7 +357,7 @@ export default function POS() {
                         <div className="border-t pt-3 space-y-2 mb-4">
                             {lastSale.items.map((item, index) => (
                                 <div key={index} className="flex justify-between text-sm">
-                                    <span>{item.product_id}</span>
+                                    <span>{item.name || `Product #${item.product_id}`}</span>
                                     <span>{item.quantity} x Rs. {toNumber(item.price).toFixed(2)}</span>
                                     <span>Rs. {toNumber(item.subtotal).toFixed(2)}</span>
                                 </div>

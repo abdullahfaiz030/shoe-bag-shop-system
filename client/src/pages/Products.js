@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Plus, Edit, Trash2, Search } from 'lucide-react';
+import { Plus, Edit, Trash2, Search, Camera } from 'lucide-react';
+import PhoneBarcodeScanner from '../components/PhoneBarcodeScanner';
 
 const getApiUrl = () => {
     const hostname = window.location.hostname;
@@ -15,6 +16,7 @@ const API_URL = getApiUrl();
 export default function Products() {
     const [products, setProducts] = useState([]);
     const [showModal, setShowModal] = useState(false);
+    const [showScanner, setShowScanner] = useState(false);
     const [editingProduct, setEditingProduct] = useState(null);
     const [formData, setFormData] = useState({
         name: '',
@@ -23,6 +25,7 @@ export default function Products() {
         size: '',
         color: '',
         barcode: '',
+        buy_price: '',
         sell_price: '',
         stock: ''
     });
@@ -100,6 +103,7 @@ export default function Products() {
             size: '',
             color: '',
             barcode: '',
+            buy_price: '',
             sell_price: '',
             stock: ''
         });
@@ -146,7 +150,8 @@ export default function Products() {
                             <th className="p-3 text-left dark:text-white">Category</th>
                             <th className="p-3 text-left dark:text-white">Brand</th>
                             <th className="p-3 text-left dark:text-white">Barcode</th>
-                            <th className="p-3 text-left dark:text-white">Price</th>
+                            <th className="p-3 text-left dark:text-white">Buy Price</th>
+                            <th className="p-3 text-left dark:text-white">Sell Price</th>
                             <th className="p-3 text-left dark:text-white">Stock</th>
                             <th className="p-3 text-left dark:text-white">Actions</th>
                         </tr>
@@ -158,6 +163,7 @@ export default function Products() {
                                 <td className="p-3 dark:text-white">{product.category_name}</td>
                                 <td className="p-3 dark:text-white">{product.brand || '-'}</td>
                                 <td className="p-3 dark:text-white font-mono text-sm">{product.barcode || '-'}</td>
+                                <td className="p-3 dark:text-white">Rs. {product.buy_price || 0}</td>
                                 <td className="p-3 dark:text-white">Rs. {product.sell_price}</td>
                                 <td className={`p-3 ${product.stock < 5 ? 'text-red-600 dark:text-red-400 font-bold' : 'dark:text-white'}`}>
                                     {product.stock}
@@ -174,6 +180,7 @@ export default function Products() {
                                                     size: product.size || '',
                                                     color: product.color || '',
                                                     barcode: product.barcode || '',
+                                                    buy_price: product.buy_price || '',
                                                     sell_price: product.sell_price || '',
                                                     stock: product.stock || ''
                                                 });
@@ -243,11 +250,29 @@ export default function Products() {
                                     onChange={(e) => setFormData({...formData, color: e.target.value})}
                                     className="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                                 />
+                                <div className="flex gap-2">
+                                    <input
+                                        type="text"
+                                        placeholder="Barcode (must be unique)"
+                                        value={formData.barcode}
+                                        onChange={(e) => setFormData({...formData, barcode: e.target.value})}
+                                        className="flex-1 p-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                                        required
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowScanner(true)}
+                                        className="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 flex items-center justify-center"
+                                        title="Scan barcode with camera"
+                                    >
+                                        <Camera size={18} />
+                                    </button>
+                                </div>
                                 <input
-                                    type="text"
-                                    placeholder="Barcode (must be unique)"
-                                    value={formData.barcode}
-                                    onChange={(e) => setFormData({...formData, barcode: e.target.value})}
+                                    type="number"
+                                    placeholder="Buying Price"
+                                    value={formData.buy_price}
+                                    onChange={(e) => setFormData({...formData, buy_price: e.target.value})}
                                     className="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                                     required
                                 />
@@ -286,6 +311,16 @@ export default function Products() {
                         </form>
                     </div>
                 </div>
+            )}
+            
+            {showScanner && (
+                <PhoneBarcodeScanner
+                    onScan={(barcode) => {
+                        setFormData(prev => ({ ...prev, barcode }));
+                        setShowScanner(false);
+                    }}
+                    onClose={() => setShowScanner(false)}
+                />
             )}
         </div>
     );
